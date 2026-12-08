@@ -5,6 +5,7 @@ import { UpdateCoffeeDto } from './dto/update-coffee.dto';
 import { PaginationQueryDto } from '../common/dto/pagination-query.dto';
 import { REQUEST } from '@nestjs/core';
 import { Public } from '../common/decorators/public.decorator';
+import { ParseIntPipe } from '../common/pipes/parse-int/parse-int.pipe';
 
 // @UsePipes(ValidationPipe) //uses validation pipe only for this controller
 @Controller('coffes')
@@ -25,7 +26,7 @@ export class CoffesController {
     }
 
     @Get(':id')
-    findOne(@Param('id') id: string) {
+    findOne(@Param('id', ParseIntPipe) id: string) {
         // throw 'A ramdom error'
         //for random error nest provide exception filters using error layer we can use try catch block here instead
         const coffee = this.coffeeService.findOne(id);
