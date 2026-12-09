@@ -6,8 +6,12 @@ import { PaginationQueryDto } from '../common/dto/pagination-query.dto';
 import { REQUEST } from '@nestjs/core';
 import { Public } from '../common/decorators/public.decorator';
 import { ParseIntPipe } from '../common/pipes/parse-int/parse-int.pipe';
+import { Protocol } from '../common/decorators/protocol.decorator';
+import { ApiForbiddenResponse, ApiTags } from '@nestjs/swagger';
 
 // @UsePipes(ValidationPipe) //uses validation pipe only for this controller
+//create
+@ApiTags('coffes')
 @Controller('coffes')
 export class CoffesController {
 
@@ -15,12 +19,14 @@ export class CoffesController {
         @Inject(REQUEST) private readonly request: Request //can inject request object in any layer //but will not work in serverless environment
     ) { }
     // @UsePipes(ValidationPipe)
+    @ApiForbiddenResponse({ description: 'Forbidden.' })
     @Public()
     @Get()
-    findAll(@Query() paginationQuery: PaginationQueryDto) {
+    findAll(@Protocol() protocol: string, @Query() paginationQuery: PaginationQueryDto) {
         //avoid use response object to make sure all features works properly in nest becaseu nest does not handle this so you need to handle the response yourself
         // response.status(200).send('This action returns all coffee');
         //const { limit, offset } = paginationQuery;
+        console.log(protocol)
 
         return this.coffeeService.findAll(paginationQuery);
     }
@@ -38,7 +44,8 @@ export class CoffesController {
 
     @Post()
     @HttpCode(HttpStatus.GONE)
-    create(@Body() createCoffeeDto: CreateCoffeeDto) {
+    create(@Protocol() @Body() createCoffeeDto: CreateCoffeeDto) {
+        console.log()
         return this.coffeeService.create(createCoffeeDto);
     }
 
