@@ -54,6 +54,13 @@ describe('[Feature] Coffes - /coffes (e2e)', () => {
     await app?.close();
   });
 
+  it('Invalid payload [POST /coffes] returns 400 Bad Request', async () => {
+    await request(app.getHttpServer())
+      .post('/coffes')
+      .send({ name: 'Incomplete Coffee', extraField: 'not-allowed' })
+      .expect(HttpStatus.BAD_REQUEST);
+  });
+
   it('Get all [GET /coffes]', async () => {
     const response = await request(app.getHttpServer())
       .get('/coffes')
